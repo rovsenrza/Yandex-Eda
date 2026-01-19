@@ -14,7 +14,7 @@
     --dark-800: #121212;
     --dark-700: #1A1A1A;
     --dark-600: #222222;
-    --dark-500: #2A2A2A;
+    --dark-500: #616161;
     --dark-400: #333333;
     
     /* Text Colors */
@@ -131,14 +131,72 @@ button {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 700;
-    font-size: 18px;
     color: var(--text-white);
 }
 
-.logo-icon {
-    width: 36px;
-    height: 36px;
+.nav-logo-image {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+
+.nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.nav-logo-top {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0.92;
+}
+
+.nav-logo-bottom {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-white);
+    letter-spacing: -0.5px;
+}
+
+.nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-social {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-700);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: var(--transition-fast);
+}
+
+.nav-social svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-social.whatsapp {
+    color: #25D366;
+}
+
+.nav-social.telegram {
+    color: #229ED9;
+}
+
+.nav-social:hover {
+    background: var(--dark-600);
+    transform: translateY(-1px);
 }
 
 .nav-links {
@@ -1359,7 +1417,7 @@ button {
     background: var(--dark-800);
     border-radius: var(--radius-lg);
     padding: 32px;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-sm);
     transition: var(--transition-base);
     animation: cardFloat 4s ease-in-out infinite;
 }
@@ -1382,7 +1440,7 @@ button {
 
 .review-card:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--shadow-md);
 }
 
 .review-header {
@@ -1758,15 +1816,17 @@ button {
 
 .footer-contacts {
     display: flex;
+    align-items: center;
     gap: 14px;
     margin-bottom: 18px;
 }
 
 .contact-item {
-    display: inline-flex;
+    display: flex !important;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    padding: 12px 18px;
+    padding: 12px 16px;
     background: var(--dark-700);
     border-radius: var(--radius-full);
     font-size: 13px;
@@ -1779,12 +1839,26 @@ button {
 .contact-item svg {
     width: 18px;
     height: 18px;
+    flex: 0 0 auto;
 }
 
 .contact-item:hover {
     background: var(--dark-600);
     border-color: var(--yandex-yellow);
     color: var(--yandex-yellow);
+}
+
+.contact-item.whatsapp {
+    color: #25D366;
+}
+
+.contact-item.telegram {
+    color: #229ED9;
+}
+
+.contact-item.whatsapp:hover,
+.contact-item.telegram:hover {
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .support-phone {
@@ -1801,7 +1875,7 @@ button {
 }
 
 .footer-disclaimer {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--dark-500);
     margin-bottom: 10px;
 }
@@ -1856,6 +1930,10 @@ button {
     
     .nav-links,
     .nav-cta {
+        display: none;
+    }
+
+    .nav-socials {
         display: none;
     }
     
